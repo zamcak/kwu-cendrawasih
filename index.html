@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KWU Cenderawasih | Entrepreneurship SMA Katolik Makassar</title>
+    <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom config Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1976D2', // biru flat utama Material Design
+                        'secondary': '#1565C0', // biru lebih gelap
+                        'accent': '#64B5F6', // biru langit
+                        'light': '#E3F2FD', // biru sangat muda
+                        'dark': '#0D2137', // biru kehitaman
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(15, 43, 61, 0.85) 0%, rgba(34, 152, 230, 0.336) 100%);
+        }
+
+        .navbar-modern {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(30, 136, 229, 0.2);
+        }
+
+        .navbar-transparent {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1E88E5, #42A5F5);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #1E88E5;
+            transform: translateY(-2px);
+        }
+
+        .btn-glow {
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(30, 136, 229, 0.5);
+            transform: scale(1.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(30, 136, 229, 0.25);
+        }
+    </style>
+</head>
+
+<body class="bg-light text-dark font-sans antialiased">
+
+    <!-- ======================= NAVBAR MODERN GLASSMORPHISM ======================= -->
+    <nav id="mainNavbar"
+        class="navbar-modern fixed w-full z-50 transition-all duration-500 navbar-transparent py-4 px-4 md:px-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo dengan animasi -->
+            <div class="flex items-center gap-2 group cursor-pointer">
+                 <div class="bg-white/20 backdrop-blur-sm p-2 rounded-xl group-hover:rotate-6 transition-all duration-300">
+                <img src="icon.png" alt="Logo KWU Cenderawasih" class="w-8 h-8 md:w-9 md:h-9 object-contain">
+            </div>
+                <span class="font-bold text-xl md:text-2xl text-white drop-shadow-md">KWU <span
+                        class="text-accent">Cenderawasih</span></span>
+            </div>
+
+            <!-- Desktop Menu Modern -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#beranda" class="nav-link text-white/90 hover:text-white font-medium transition">Beranda</a>
+                <a href="#tentang" class="nav-link text-white/90 hover:text-white font-medium transition">Tentang</a>
+                <a href="#kegiatan" class="nav-link text-white/90 hover:text-white font-medium transition">Kegiatan</a>
+                <a href="#pengurus" class="nav-link text-white/90 hover:text-white font-medium transition">Pengurus</a>
+                <a href="#prestasi" class="nav-link text-white/90 hover:text-white font-medium transition">Prestasi</a>
+                <a href="#galeri" class="nav-link text-white/90 hover:text-white font-medium transition">Dokumentasi</a>
+                <a href="#kontak"
+                    class="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white font-semibold py-2.5 px-5 rounded-full transition-all duration-300 btn-glow">
+                    <i class="fas fa-user-plus mr-2"></i>Gabung
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-btn"
+                    class="text-white text-2xl focus:outline-none w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel Modern -->
+        <div id="mobile-menu"
+            class="hidden md:hidden mt-4 mx-4 rounded-2xl bg-white/95 backdrop-blur-xl shadow-2xl overflow-hidden transition-all">
+            <div class="flex flex-col py-4">
+                <a href="#beranda" class="py-3 px-6 hover:bg-primary/10 transition flex items-center gap-3"><i
+                        class="fas fa-home text-primary w-5"></i>Beranda</a>
+                <a href="#tentang" class="py-3 px-6 hover:bg-primary/10 transition flex items-center gap-3"><i
+                        class="fas fa-info-circle text-primary w-5"></i>Tentang</a>
+                <a href="#kegiatan" class="py-3 px-6 hover:bg-primary/10 transition flex items-center gap-3"><i
+                        class="fas fa-store text-primary w-5"></i>Kegiatan</a>
+                <a href="#pengurus" class="py-3 px-6 hover:bg-primary/10 transition flex items-center gap-3"><i
+                        class="fas fa-users text-primary w-5"></i>Pengurus</a>
+                <a href="#prestasi" class="py-3 px-6 hover:bg-primary/10 transition flex items-center gap-3"><i
+                        class="fas fa-trophy text-primary w-5"></i>Prestasi</a>
+                <a href="#galeri" class="py-3 px-6 hover:bg-primary/10 transition flex items-center gap-3"><i
+                        class="fas fa-video text-primary w-5"></i>Dokumentasi</a>
+                <hr class="my-2 border-gray-200">
+                <a href="#kontak"
+                    class="py-3 px-6 bg-primary/10 mx-4 rounded-full text-primary font-semibold text-center">Gabung
+                    Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ======================= HERO FULLSCREEN dengan gambar sekolah ======================= -->
+    <section id="beranda" class="relative h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat"
+        style="background-image: url('https://koranmakassar.com/wp-content/uploads/2025/11/IMG-20251108-WA0019-e1762598308974.jpg'); background-size: cover;">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto" data-aos="fade-up"
+            data-aos-duration="1000">
+            <span
+                class="inline-block bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold tracking-wide mb-4"><i
+                    class="fas fa-school mr-2"></i> SMA Katolik Cenderawasih Makassar</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight drop-shadow-lg">Cetak Wirausaha <span
+                    class="text-accent">Muda Mandiri</span></h1>
+            <p class="text-lg md:text-xl mt-6 max-w-2xl mx-auto text-white/90">Dari Bazar, Fotokopi, hingga Make Up
+                Artist — kami wujudkan jiwa entrepreneur sejati, terintegrasi P5 & manajemen modern.</p>
+            <div class="flex flex-wrap gap-4 justify-center mt-10">
+                <a href="#kegiatan"
+                    class="bg-secondary hover:bg-secondary/80 text-white font-bold py-3 px-8 rounded-full shadow-xl transition transform hover:scale-105"><i
+                        class="fas fa-store mr-2"></i> Eksplorasi Bisnis</a>
+                <a href="#galeri"
+                    class="bg-white/20 backdrop-blur border border-white text-white hover:bg-white hover:text-primary font-bold py-3 px-8 rounded-full transition"><i
+                        class="fas fa-play-circle mr-2"></i> Video Dokumentasi</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================= TENTANG KWU (Penjelasan detail) ======================= -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="container mx-auto px-5 md:px-12">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-up"><img
+                        src="https://img.freepik.com/vektor-premium/seorang-guru-memimpin-diskusi-dengan-tiga-siswa-yang-secara-aktif-berpartisipasi-dalam-pelajaran_123891-98630.jpg"
+                        alt="KWU Learning" class="rounded-3xl"></div>
+                <div data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary">Apa itu Kewirausahaan (KWU)?</h2>
+                    <p class="text-gray-600 mt-4"><strong class="text-secondary">Kewirausahaan</strong> adalah proses
+                        menciptakan, mengembangkan, dan menjalankan usaha baru dengan memanfaatkan peluang, mengelola
+                        sumber daya, serta berani mengambil risiko untuk meraih keuntungan dan kemandirian.</p>
+                    <p class="mt-4">Di SMA Katolik Cenderawasih, KWU diintegrasikan dengan kurikulum nasional + P5,
+                        membekali siswa dengan keterampilan bisnis, kreativitas, dan kepemimpinan. Mulai dari mengelola
+                        <strong>unit fotokopi</strong>, mengadakan <strong>bazar nasional</strong>, hingga mengasah
+                        bakat make up yang mendatangkan penghasilan.</p>
+                    <div class="flex gap-3 mt-6"><span
+                            class="bg-secondary text-white px-4 py-2 rounded-full text-secondary"><i
+                                class="fa-solid fa-brain me-2"></i>Berpikir inovatif</span><span
+                            class="bg-secondary px-4 py-2 rounded-full text-secondary text-white"><i
+                                class="fas fa-chart-line me-2"></i> Manajemen keuangan</span></div>
+                </div>
+            </div>
+            <div class="mt-16 bg-primary/5 p-8 rounded-3xl text-center" data-aos="zoom-in"><i
+                    class="fas fa-quote-left text-4xl text-secondary opacity-50"></i>
+                <p class="text-lg italic max-w-3xl mx-auto">"Dengan KWU, kami belajar bahwa uang tidak hanya diperoleh
+                    dari gaji, tapi dari kreativitas dan kerja keras. Bazar dan fotokopi sekolah mengajarkan kami
+                    tanggung jawab." — Kak Rey, Ketua KWU</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= STATISTIK MODERN (Rounded + Glassmorphism) ======================= -->
+    <section class="py-20 bg-gradient-to-br from-white to-blue-50/30">
+        <div class="container mx-auto px-5">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span
+                    class="text-primary font-semibold text-sm uppercase tracking-wider bg-primary/10 px-4 py-1.5 rounded-full inline-block"><i
+                        class="fas fa-chart-simple mr-2"></i> Our Achievements</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mt-3">Dampak Nyata <span class="text-primary">KWU
+                        Cenderawasih</span></h2>
+                <div class="w-20 h-1 bg-primary/60 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8" data-aos="fade-up" data-aos-delay="100">
+                <!-- Card 1 -->
+                <div
+                    class="group bg-white rounded-3xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-chart-line text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-dark">12<span class="text-primary">+</span></h3>
+                    <p class="text-gray-500 font-medium mt-1">Proyek Bisnis</p>
+                    <div
+                        class="w-12 h-0.5 bg-primary/30 mx-auto mt-3 rounded-full group-hover:w-20 transition-all duration-300">
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="group bg-white rounded-3xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-users text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-dark">150<span class="text-primary">+</span>
+                    </h3>
+                    <p class="text-gray-500 font-medium mt-1">Siswa Terlibat</p>
+                    <div
+                        class="w-12 h-0.5 bg-primary/30 mx-auto mt-3 rounded-full group-hover:w-20 transition-all duration-300">
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="group bg-white rounded-3xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-hand-holding-usd text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-dark">Rp25<span class="text-primary">JT+</span>
+                    </h3>
+                    <p class="text-gray-500 font-medium mt-1">Omzet Terkumpul</p>
+                    <div
+                        class="w-12 h-0.5 bg-primary/30 mx-auto mt-3 rounded-full group-hover:w-20 transition-all duration-300">
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="group bg-white rounded-3xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-gray-100">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gradient-to-br from-primary/20 to-primary/10 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-calendar-alt text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-dark">7<span class="text-primary">+</span></h3>
+                    <p class="text-gray-500 font-medium mt-1">Event Tahunan</p>
+                    <div
+                        class="w-12 h-0.5 bg-primary/30 mx-auto mt-3 rounded-full group-hover:w-20 transition-all duration-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative element -->
+            <div class="flex justify-center gap-2 mt-10">
+                <div class="w-2 h-2 rounded-full bg-primary/40"></div>
+                <div class="w-2 h-2 rounded-full bg-primary/60"></div>
+                <div class="w-6 h-2 rounded-full bg-primary"></div>
+                <div class="w-2 h-2 rounded-full bg-primary/60"></div>
+                <div class="w-2 h-2 rounded-full bg-primary/40"></div>
+            </div>
+        </div>
+    </section>
+    <!-- ======================= KEGIATAN UNGGULAN (diisi banyak + detail) ======================= -->
+    <section id="kegiatan" class="py-24 bg-gradient-to-br from-white via-blue-50/30 to-white">
+        <div class="container mx-auto px-5 md:px-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span
+                    class="text-primary font-bold text-sm uppercase tracking-wider bg-primary/10 px-4 py-2 rounded-full inline-block"><i
+                        class="fas fa-rocket mr-2"></i> Aksi Nyata</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mt-4">Unit Bisnis & <span
+                        class="text-primary">Kegiatan KWU</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto mt-4">Berbagai proyek yang sudah dijalankan oleh siswa & siswi
+                    KWU Cenderawasih</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Bazar HVS -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
+                    data-aos="flip-left" data-aos-delay="100">
+                    <div class="relative h-52 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/10">
+                        <!-- GANTI URL INI DENGAN FOTO ASLI BAZAR ANDA (PNG) -->
+                        <img src="https://i.pinimg.com/736x/97/a2/c0/97a2c05b387fd69b07d28563dcb50ffc.jpg"
+                            alt="Unit Fotokopi Sekolah"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div
+                            class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-primary">
+                            <i class="fas fa-calendar-alt mr-1"></i> 2024-2025
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-ticket-alt text-xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Bazar Kertas HVS</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Mengadakan bazar besar-besaran untuk menjual
+                            kertas HVS, hasilnya <strong class="text-primary">dibelikan mesin fotokopi</strong> dan
+                            perlengkapan usaha fotokopi sekolah. Kegiatan ini melatih manajemen stok dan pemasaran.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-blue-50 text-primary px-3 py-1.5 rounded-xl text-xs font-medium"><i
+                                    class="fas fa-chart-simple mr-1"></i> Target 500 rim</span>
+                            <span class="bg-blue-50 text-primary px-3 py-1.5 rounded-xl text-xs font-medium"><i
+                                    class="fas fa-users mr-1"></i> 8 tim marketing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Bisnis Fotokopi -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
+                    data-aos="flip-left" data-aos-delay="200">
+                    <div class="relative h-52 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/10">
+                        <!-- GANTI URL INI DENGAN FOTO ASLI FOTOKOPI SEKOLAH (PNG) -->
+                        <img src="https://png.pngtree.com/png-vector/20250726/ourmid/pngtree-woman-using-modern-office-multifunction-printer-copier-png-image_16879289.webp"
+                            alt="Bazar Kertas HVS"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div
+                            class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-primary">
+                            <i class="fas fa-store mr-1"></i> Active Business
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-copy text-xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Bisnis Fotokopi</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Usaha fotokopi dikelola langsung oleh siswa
+                            mulai dari kasir, operator mesin, hingga pengadaan ATK. Keuntungan bersih digunakan untuk
+                            kas KWU dan beasiswa prestasi.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-green-50 text-green-600 px-3 py-1.5 rounded-xl text-xs font-medium"><i
+                                    class="fas fa-clock mr-1"></i> Buka jam istirahat</span>
+                            <span class="bg-green-50 text-green-600 px-3 py-1.5 rounded-xl text-xs font-medium"><i
+                                    class="fas fa-chart-line mr-1"></i> Laba 15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Make Up Artist -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
+                    data-aos="flip-left" data-aos-delay="300">
+                    <div class="relative h-52 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/10">
+                        <!-- GANTI URL INI DENGAN FOTO ASLI WORKSHOP MAKE UP (PNG) -->
+                        <img src="https://img.freepik.com/premium-vector/beauty-makeup-school-vector-illustration-featuring-various-cosmetic-products-beautiful-girls-learning-apply-make-up-background_2175-29551.jpg?semt=ais_hybrid&w=740&q=80"
+                            alt="Workshop Make Up Artist"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div
+                            class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-primary">
+                            <i class="fas fa-star mr-1"></i> Popular Program
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-brush text-xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">Make Up Artist</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">Program pelatihan MUA bersama praktisi
+                            profesional. Siswa belajar teknik rias wajah, business make up, dan membuka jasa untuk acara
+                            sekolah hingga lomba.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-pink-50 text-pink-500 px-3 py-1.5 rounded-xl text-xs font-medium"><i
+                                    class="fas fa-certificate mr-1"></i> 30+ tersertifikasi</span>
+                            <span class="bg-pink-50 text-pink-500 px-3 py-1.5 rounded-xl text-xs font-medium"><i
+                                    class="fas fa-hand-sparkles mr-1"></i> 5 event kolaborasi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bonus Activity Cards Modern -->
+            <div class="grid md:grid-cols-2 gap-6 mt-12" data-aos="fade-up">
+                <div
+                    class="group bg-gradient-to-r from-white to-blue-50 rounded-2xl p-5 flex items-center gap-5 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-x-1 border border-gray-100">
+                    <div
+                        class="w-14 h-14 bg-primary/15 rounded-2xl flex items-center justify-center group-hover:bg-primary/25 transition">
+                        <i class="fas fa-chalkboard-user text-2xl text-primary"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-dark text-lg"> Expo Kewirausahaan Sekolah</h4>
+                        <p class="text-gray-500 text-sm">Pameran produk siswa, 12 stand kuliner & craft, bekerja sama
+                            dengan Bank Indonesia.</p>
+                    </div>
+                </div>
+                <div
+                    class="group bg-gradient-to-r from-white to-blue-50 rounded-2xl p-5 flex items-center gap-5 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-x-1 border border-gray-100">
+                    <div
+                        class="w-14 h-14 bg-primary/15 rounded-2xl flex items-center justify-center group-hover:bg-primary/25 transition">
+                        <i class="fas fa-file-invoice-dollar text-2xl text-primary"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-dark text-lg"> Pelatihan Laporan Keuangan</h4>
+                        <p class="text-gray-500 text-sm">Mengelola laba-rugi bisnis fotokopi & bazar bersama Ibu Angela
+                            & Ibu Esri.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol lihat dokumentasi -->
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#galeri"
+                    class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:bg-primary/90 hover:scale-105">
+                    <i class="fas fa-images"></i> Lihat Dokumentasi Lengkap
+                    <i class="fas fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ======================= PENGURUS & GURU (MODERN PREMIUM) ======================= -->
+    <section id="pengurus" class="py-24 bg-gradient-to-br from-white via-blue-50/20 to-white">
+        <div class="container mx-auto px-5">
+            <!-- Header Section -->
+            <div class="text-center mb-16" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
+                    <i class="fas fa-users text-primary text-sm"></i>
+                    <span class="text-primary font-semibold text-sm uppercase tracking-wider">Our Team</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-dark">Tim Pengurus & <span
+                        class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Guru
+                        Pendamping</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-500 max-w-2xl mx-auto mt-4">Dedikasi dan kolaborasi tim terbaik untuk mencetak
+                    wirausaha muda mandiri</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+                <!-- Card 1: Pengurus Inti -->
+                <div class="group relative" data-aos="zoom-in" data-aos-delay="100">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="relative bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-3">
+                        <!-- Decorative top bar -->
+                        <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+
+                        <!-- Avatar Area -->
+                        <div class="relative pt-8 pb-4">
+                            <div
+                                class="w-28 h-28 mx-auto bg-gradient-to-br from-primary/20 to-primary/5 rounded-full flex items-center justify-center ring-4 ring-white shadow-lg">
+                                <i class="fas fa-user-graduate text-4xl text-primary"></i>
+                            </div>
+                            <div class="absolute top-0 right-4">
+                                <div class="w-16 h-16 bg-primary/5 rounded-full blur-2xl"></div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="text-center px-6 pb-6">
+                            <h3 class="text-2xl font-bold text-dark">Pengurus Inti</h3>
+                            <div class="w-12 h-0.5 bg-primary/40 mx-auto my-3 rounded-full"></div>
+
+                            <div class="space-y-3 mt-4">
+                                <div
+                                    class="flex items-center justify-between bg-light/50 rounded-xl px-4 py-2.5 hover:bg-primary/5 transition">
+                                    <span class="font-semibold text-gray-600"><i
+                                            class="fas fa-crown text-primary mr-2"></i>Ketua</span>
+                                    <span class="font-bold text-dark">Kak Rey</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between bg-light/50 rounded-xl px-4 py-2.5 hover:bg-primary/5 transition">
+                                    <span class="font-semibold text-gray-600"><i
+                                            class="fas fa-user-friends text-primary mr-2"></i>Wakil</span>
+                                    <span class="font-bold text-dark">Kak Darrel</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between bg-light/50 rounded-xl px-4 py-2.5 hover:bg-primary/5 transition">
+                                    <span class="font-semibold text-gray-600"><i
+                                            class="fas fa-pen-alt text-primary mr-2"></i>Sekretaris</span>
+                                    <span class="font-bold text-dark">Sheril C1</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between bg-light/50 rounded-xl px-4 py-2.5 hover:bg-primary/5 transition">
+                                    <span class="font-semibold text-gray-600"><i
+                                            class="fas fa-coins text-primary mr-2"></i>Bendahara</span>
+                                    <span class="font-bold text-dark">Meysha</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Badge -->
+                        <div
+                            class="absolute top-4 left-4 bg-primary/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold text-primary">
+                            <i class="fas fa-flag-checkered mr-1"></i> 2025/2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Guru Pendamping (Grid dengan avatar) -->
+                <div class="group relative" data-aos="zoom-in" data-aos-delay="200">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="relative bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 h-full">
+                        <div class="h-2 bg-gradient-to-r from-secondary to-primary"></div>
+
+                        <!-- Header -->
+                        <div class="pt-8 pb-4 text-center">
+                            <div
+                                class="w-28 h-28 mx-auto bg-gradient-to-br from-secondary/20 to-secondary/5 rounded-full flex items-center justify-center ring-4 ring-white shadow-lg">
+                                <i class="fas fa-chalkboard-user text-4xl text-secondary"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark mt-4">Guru Pendamping</h3>
+                            <div class="w-12 h-0.5 bg-secondary/40 mx-auto my-3 rounded-full"></div>
+                            <p class="text-sm text-gray-500">7 Guru Profesional & Inspiratif</p>
+                        </div>
+
+                        <!-- Teacher Grid -->
+                        <div class="px-6 pb-6">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div
+                                    class="bg-gradient-to-r from-blue-50 to-white rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/5 transition">
+                                    <i class="fas fa-female text-primary text-sm mr-1"></i>
+                                    <span class="font-medium text-gray-700 text-sm">Ibu Angela</span>
+                                </div>
+                                <div
+                                    class="bg-gradient-to-r from-blue-50 to-white rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/5 transition">
+                                    <i class="fas fa-female text-primary text-sm mr-1"></i>
+                                    <span class="font-medium text-gray-700 text-sm">Ibu Esri</span>
+                                </div>
+                                <div
+                                    class="bg-gradient-to-r from-blue-50 to-white rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/5 transition">
+                                    <i class="fas fa-female text-primary text-sm mr-1"></i>
+                                    <span class="font-medium text-gray-700 text-sm">Ibu Frisel</span>
+                                </div>
+                                <div
+                                    class="bg-gradient-to-r from-blue-50 to-white rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/5 transition">
+                                    <i class="fas fa-female text-primary text-sm mr-1"></i>
+                                    <span class="font-medium text-gray-700 text-sm">Ibu Geby</span>
+                                </div>
+                                <div
+                                    class="bg-gradient-to-r from-blue-50 to-white rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/5 transition">
+                                    <i class="fas fa-female text-primary text-sm mr-1"></i>
+                                    <span class="font-medium text-gray-700 text-sm">Ibu Maria</span>
+                                </div>
+                                <div
+                                    class="bg-gradient-to-r from-blue-50 to-white rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/5 transition">
+                                    <i class="fas fa-female text-primary text-sm mr-1"></i>
+                                    <span class="font-medium text-gray-700 text-sm">Ibu Olin</span>
+                                </div>
+                                <div
+                                    class="col-span-2 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl px-3 py-2.5 text-center group-hover:bg-primary/15 transition">
+                                    <i class="fas fa-star text-primary text-sm mr-1"></i>
+                                    <span class="font-semibold text-primary text-sm">Ibu Vero</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="absolute top-4 right-4 bg-secondary/20 rounded-full px-2 py-1 text-xs font-bold text-secondary">
+                            7 Mentor
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Quote/Testimoni -->
+                <div class="group relative" data-aos="zoom-in" data-aos-delay="300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="relative bg-gradient-to-br from-primary to-secondary rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 h-full">
+                        <!-- Decorative pattern -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+
+                        <div class="relative p-8 flex flex-col h-full">
+                            <div class="flex-1">
+                                <i class="fas fa-quote-left text-5xl text-white/30 mb-6 block"></i>
+                                <p class="text-white text-lg leading-relaxed font-medium italic">"Dibimbing 7 guru
+                                    profesional, KWU Cenderawasih menjadi wadah aktualisasi jiwa entrepreneur bagi
+                                    generasi muda."</p>
+                            </div>
+                            <div class="mt-8 pt-4 border-t border-white/20">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-school text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-bold">SMA Katolik Cenderawasih</p>
+                                        <p class="text-white/70 text-sm">Program KWU Terintegrasi P5</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Decorative quote mark -->
+                        <i class="fas fa-quote-right absolute bottom-4 right-4 text-6xl text-white/10"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative bottom element -->
+            <div class="flex justify-center gap-3 mt-16" data-aos="fade-up">
+                <div class="w-2 h-2 rounded-full bg-primary/30"></div>
+                <div class="w-2 h-2 rounded-full bg-primary/50"></div>
+                <div class="w-8 h-2 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+                <div class="w-2 h-2 rounded-full bg-primary/50"></div>
+                <div class="w-2 h-2 rounded-full bg-primary/30"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= PRESTASI & CAPAIAN ======================= -->
+    <section id="prestasi" class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-5 text-center" data-aos="fade-up">
+            <h2 class="text-4xl font-bold">🏆 Prestasi & Capaian KWU</h2>
+            <div class="w-24 h-1 bg-accent mx-auto my-4 rounded-full"></div>
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div><i class="fas fa-medal text-5xl text-accent"></i>
+                    <p class="text-xl font-bold mt-3">Juara 2 Bazar Sekolah Se-Makassar</p>
+                    <p class="text-sm">2025</p>
+                </div>
+                <div><i class="fas fa-copy text-5xl text-accent"></i>
+                    <p class="text-xl font-bold mt-3">Unit Fotokopi Terbaik Inovasi</p>
+                    <p class="text-sm">Penghargaan dari Dinas Pendidikan</p>
+                </div>
+                <div><i class="fas fa-brush text-5xl text-accent"></i>
+                    <p class="text-xl font-bold mt-3">Make Up Challenge juara favorit</p>
+                    <p class="text-sm">Lomba kreasi tata rias pelajar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= GALERI VIDEO + DOKUMENTASI lebih banyak ======================= -->
+    <section id="galeri" class="py-24 bg-light">
+        <div class="container mx-auto px-5">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-primary">📹 Dokumentasi & Video</h2>
+                <p class="text-gray-500">Momen kebersamaan, bazar, workshop make up, serunya bisnis fotokopi</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Video 1 - Streamable (Horizontal / Landscape) -->
+                <div class="rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-3xl"
+                    data-aos="flip-left">
+                    <div style="position:relative; width:100%; height:0px; padding-bottom:56.25%">
+                        <iframe allow="fullscreen" allowfullscreen height="100%"
+                            src="https://streamable.com/e/9s6s7w?loop=0" width="100%"
+                            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border-radius: 0;"></iframe>
+                    </div>
+                    <div class="bg-white p-4 flex items-center gap-3 border-t-4 border-primary/30">
+                        <div class="w-8 h-8 bg-red-50 rounded-full flex items-center justify-center">
+                            <i class="fab fa-youtube text-red-500 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-sm md:text-base">Dokumentasi 1</h4>
+                            <p class="text-gray-400 text-xs">Kegiatan bazar terbesar KWU 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 - YouTube (Horizontal / Landscape) -->
+                <div class="rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-3xl"
+                    data-aos="flip-right">
+                    <div style="position:relative; width:100%; height:0px; padding-bottom:56.25%">
+                        <iframe allow="fullscreen" allowfullscreen height="100%"
+                            src="https://streamable.com/e/yh404b?loop=0" width="100%"
+                            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border-radius: 0;"></iframe>
+                    </div>
+                    <div class="bg-white p-4 flex items-center gap-3 border-t-4 border-secondary/30">
+                        <div class="w-8 h-8 bg-pink-50 rounded-full flex items-center justify-center">
+                            <i class="fas fa-brush text-pink-500 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-sm md:text-base">Dokumentasi 2</h4>
+                            <p class="text-gray-400 text-xs">Pelatihan bersama praktisi profesional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ======================= CTA terbaru ======================= -->
+    <section class="py-16 bg-secondary/10">
+        <div class="container mx-auto px-5 text-center">
+            <h3 class="text-2xl font-bold">Siap menjadi wirausaha muda? <span class="text-secondary">Gabung KWU
+                    Cenderawasih!</span></h3><a href="https://wa.me/6287760554813"
+                class="inline-block mt-5 bg-primary text-white px-8 py-3 rounded-full shadow-lg hover:bg-primary/80 transition"><i
+                    class="fab fa-whatsapp"></i> Hubungi Pengurus</a>
+        </div>
+    </section>
+
+<!-- ======================= FOOTER MODERN dengan LOGO HORIZONTAL (MENYAMPING) ======================= -->
+<footer class="bg-gradient-to-br from-primary via-primary to-secondary/90 text-white pt-12 pb-6">
+    <div class="container mx-auto px-5">
+        <!-- Main Footer Content -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-white/20 pb-8">
+            
+            <!-- Column 1: Logo Horizontal (Menyamping) -->
+            <div class="flex flex-col items-center md:items-start gap-3">
+                <!-- GANTI URL INI DENGAN FOTO PNG LOGO SEKOLAH HORIZONTAL (LEBAR) -->
+                <div class="bg-white rounded-xl p-2 w-full max-w-[200px] flex items-center justify-center">
+                    <img src="logo.png" alt="Logo SMA Katolik Cenderawasih" class="w-full h-auto object-contain">
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="font-bold text-lg flex items-center justify-center md:justify-start gap-2">
+                        KWU Cenderawasih
+                    </h4>
+                    <p class="text-white/70 text-sm">Unit Kewirausahaan SMA Katolik Cenderawasih Makassar</p>
+                </div>
+            </div>
+            
+            <!-- Column 2: Quick Links -->
+            <div>
+                <h5 class="font-semibold text-lg mb-3 flex items-center gap-2">
+                    <i class="fas fa-link text-accent text-sm"></i> 
+                    Tautan Cepat
+                </h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#beranda" class="text-white/70 hover:text-white hover:translate-x-1 transition-all duration-300 inline-flex items-center gap-1"><i class="fas fa-chevron-right text-xs"></i> Beranda</a></li>
+                    <li><a href="#kegiatan" class="text-white/70 hover:text-white hover:translate-x-1 transition-all duration-300 inline-flex items-center gap-1"><i class="fas fa-chevron-right text-xs"></i> Kegiatan</a></li>
+                    <li><a href="#pengurus" class="text-white/70 hover:text-white hover:translate-x-1 transition-all duration-300 inline-flex items-center gap-1"><i class="fas fa-chevron-right text-xs"></i> Pengurus</a></li>
+                    <li><a href="#galeri" class="text-white/70 hover:text-white hover:translate-x-1 transition-all duration-300 inline-flex items-center gap-1"><i class="fas fa-chevron-right text-xs"></i> Dokumentasi</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3: Program Unggulan -->
+            <div>
+                <h5 class="font-semibold text-lg mb-3 flex items-center gap-2">
+                    <i class="fas fa-star text-accent text-sm"></i> 
+                    Program Unggulan
+                </h5>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex items-center gap-2 text-white/70"><i class="fas fa-copy text-accent/70 w-4"></i> Unit Bisnis Fotokopi</li>
+                    <li class="flex items-center gap-2 text-white/70"><i class="fas fa-ticket-alt text-accent/70 w-4"></i> Bazar Kewirausahaan</li>
+                    <li class="flex items-center gap-2 text-white/70"><i class="fas fa-brush text-accent/70 w-4"></i> Make Up Artist Workshop</li>
+                    <li class="flex items-center gap-2 text-white/70"><i class="fas fa-chart-line text-accent/70 w-4"></i> Pelatihan Manajemen Bisnis</li>
+                </ul>
+            </div>
+            
+            <!-- Column 4: Sosial Media -->
+            <div>
+                <h5 class="font-semibold text-lg mb-3 flex items-center gap-2">
+                    <i class="fas fa-share-alt text-accent text-sm"></i> 
+                    Ikuti Kami
+                </h5>
+                <div class="flex gap-3 mt-2">
+                    <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"><i class="fab fa-instagram text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"><i class="fab fa-youtube text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"><i class="fab fa-tiktok text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"><i class="fab fa-whatsapp text-lg"></i></a>
+                </div>
+                <div class="mt-4 pt-3 text-white/60 text-xs">
+                    <p><i class="fas fa-map-marker-alt text-accent mr-1"></i> Jl. Pendidikan No. 123, Makassar</p>
+                    <p class="mt-1"><i class="fas fa-envelope text-accent mr-1"></i> kwu@cenderawasih.sch.id</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 mt-6 text-white/60 text-sm">
+            <div>&copy; 2026 Pendidikan Kewirausahaan Terintegrasi P5 | Fotokopi, Bazar, Make Up Artist</div>
+            <div class="flex gap-4">
+                <span class="flex items-center gap-1"><i class="fas fa-check-circle text-accent text-xs"></i> Terakreditasi A</span>
+                <span class="flex items-center gap-1"><i class="fas fa-school text-accent text-xs"></i> Pusat Unggulan</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        const menuBtn = document.getElementById('menu-btn'),
+            mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn) menuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+        document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu
+            .classList.add('hidden')));
+    </script>
+</body>
+
+</html>
